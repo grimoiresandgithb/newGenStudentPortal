@@ -15,12 +15,14 @@ import { useState } from "react";
 import { Student, students } from "@/data/students";
 import StudentList from "./StudentList";
 import StatsPanel from "./StatsPanel";
+import SearchBox from "./SearchBox";
 
 // StudentPortal component
 const StudentPortal = () => {
 
     // State
     const [studentList, setStudentList] = useState<Student[]>(students);
+    const [searchText, setSearchText] = useState("");
 
     // Remove an individual student
     const handleRemove = (id: number) => {
@@ -33,6 +35,13 @@ const StudentPortal = () => {
     const handleClearAll = () => {
         setStudentList([]);
     };
+
+    // Filter students by name
+    const filteredStudents = studentList.filter((student) => {
+        const fullName = `${student.firstName} ${student.lastName}`;
+
+        return fullName.toLowerCase().includes(searchText.toLowerCase());
+    });
 
     return (
         <main className="max-w-6xl mx-auto px-6 py-8 space-y-10">
@@ -64,9 +73,13 @@ const StudentPortal = () => {
                         Clear all 
                     </button>
                 </div>
+                <SearchBox
+                    searchText={searchText}
+                    onSearchChange={setSearchText}
+                />
 
                 <StudentList
-                    students={studentList}
+                    students={filteredStudents}
                     onRemove={handleRemove}
                 />
             </section>

@@ -35,6 +35,8 @@ const AddStudent = ({ onAdd }: AddStudentProps) => {
     const handleAdd = () => {
         if (firstName.trim() === "" || lastName.trim() === "") return;
 
+        if (average < 0 || average > 100) return;
+
         onAdd(firstName.trim(), lastName.trim(), grade, average);
 
         setFirstName("");

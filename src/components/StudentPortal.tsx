@@ -16,6 +16,7 @@ import { Student, students } from "@/data/students";
 import StudentList from "./StudentList";
 import StatsPanel from "./StatsPanel";
 import SearchBox from "./SearchBox";
+import AddStudent from "./AddStudent";
 
 // StudentPortal component
 const StudentPortal = () => {
@@ -23,6 +24,7 @@ const StudentPortal = () => {
     // State
     const [studentList, setStudentList] = useState<Student[]>(students);
     const [searchText, setSearchText] = useState("");
+    const [nextId, setNextId] = useState(9);
 
     // Remove an individual student
     const handleRemove = (id: number) => {
@@ -35,6 +37,25 @@ const StudentPortal = () => {
     const handleClearAll = () => {
         setStudentList([]);
     };
+
+    // Add a new student
+    const handleAdd = (
+        firstName: string,
+        laseName: string,
+        grade: number,
+        average: number 
+    ) => {
+        const newStudent: Student = {
+            id: nextId,
+            firstName: firstName,
+            lastName: laseName,
+            grade: grade,
+            average: average,
+        };
+
+        setStudentList([...studentList, newStudent]);
+        setNextId(nextId + 1);
+    }
 
     // Filter students by name
     const filteredStudents = studentList.filter((student) => {
@@ -89,6 +110,8 @@ const StudentPortal = () => {
                 <h2 className="text-2xl font-bold">
                     Add a student 
                 </h2>
+
+                <AddStudent onAdd={handleAdd} />
             </section>
         </main>
     );
